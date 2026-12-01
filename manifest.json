@@ -1,0 +1,92 @@
+{
+  "manifest_version": 3,
+  "name": "StudyDocs Support - Tài liệu PDF",
+  "short_name": "StudyDocs Support",
+  "version": "1.1.1",
+  "description": "Xem trước và tải tài liệu Studocu, Scribd, SlideShare thành một file PDF, đặt tên [trang] - TenTaiLieu.pdf.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "debugger",
+    "downloads",
+    "offscreen",
+    "storage",
+    "webNavigation",
+    "cookies"
+  ],
+  "host_permissions": [
+    "*://*.studocu.com/*",
+    "*://*.studocu.vn/*",
+    "*://*.studocu.id/*",
+    "*://*.studeersnel.nl/*",
+    "https://doc-assets.studocu.com/*",
+    "*://*.scribd.com/*",
+    "*://*.slideshare.net/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "StudyDocs Support",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.studocu.com/*",
+        "*://*.studocu.vn/*",
+        "*://*.studocu.id/*",
+        "*://*.studeersnel.nl/*"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.scribd.com/*",
+        "*://*.slideshare.net/*"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "content/content.css"
+      ],
+      "matches": [
+        "*://*.studocu.com/*",
+        "*://*.studocu.vn/*",
+        "*://*.studocu.id/*",
+        "*://*.studeersnel.nl/*",
+        "*://*.scribd.com/*",
+        "*://*.slideshare.net/*"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>StudyDocs Support</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <img src="../icons/48.png" alt="" class="logo" />
+      <div class="head-text">
+        <h1>StudyDocs Support</h1>
+        <p id="host">Đang kiểm tra trang…</p>
+      </div>
+    </header>
+
+    <section class="doc">
+      <p id="docTitle">—</p>
+      <p id="docMeta" class="meta"></p>
+    </section>
+
+    <section id="studocu" hidden>
+      <label class="field">
+        <span>Tốc độ nạp trang</span>
+        <select id="speed">
+          <option value="1">Chậm</option>
+          <option value="2">Vừa (khuyến nghị)</option>
+          <option value="3">Nhanh</option>
+          <option value="4">Rất nhanh</option>
+        </select>
+      </label>
+      <button id="download" class="btn primary wide">Tải PDF</button>
+      <button id="clearcookies" class="btn ghost wide">Xóa cookie Studocu &amp; tải lại</button>
+    </section>
+
+    <section id="other" hidden>
+      <div class="row">
+        <button id="odownload" class="btn primary">Tải PDF</button>
+        <button id="oprint" class="btn ghost">In / Lưu PDF</button>
+      </div>
+    </section>
+
+    <button id="restore" class="btn ghost wide" hidden>Khôi phục trang</button>
+
+    <p id="log" class="log" role="status"></p>
+    <p class="hint">Studocu: bấm Tải PDF → chọn “Save as PDF” trong hộp thoại in.</p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

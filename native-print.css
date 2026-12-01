@@ -1,0 +1,212 @@
+/* Bật cả trên màn hình lẫn khi in: cái gì thấy trước khi in là cái được in */
+html:has(body.studocu-native-print) {
+  overflow: visible !important;
+  height: auto !important;
+}
+
+body.studocu-native-print {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #fff !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+/* Phần tử không liên quan: bỏ hẳn khỏi layout (visibility:hidden vẫn chiếm chỗ) */
+body.studocu-native-print .sn-hide {
+  display: none !important;
+}
+
+/* Tổ tiên của .page-content: gỡ mọi giới hạn kích thước/cắt/dịch chuyển */
+body.studocu-native-print .sn-anc {
+  display: block !important;
+  position: static !important;
+  float: none !important;
+  inset: auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: visible !important;
+  transform: none !important;
+  zoom: 1 !important;
+  contain: none !important;
+  box-shadow: none !important;
+  background: none !important;
+}
+
+/* Chính các trang. width/height được JS đặt theo kích thước đo được */
+body.studocu-native-print .page-content.studocu-valid-page {
+  display: block !important;
+  visibility: visible !important;
+  content-visibility: visible !important;
+  position: relative !important;
+  inset: auto !important;
+  float: none !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+  break-after: page !important;
+  page-break-after: always !important;
+  break-inside: avoid !important;
+}
+
+body.studocu-native-print .page-content.studocu-native-print-last {
+  break-after: auto !important;
+  page-break-after: auto !important;
+}
+
+@media print {
+  @page { margin: 0; }
+}
+
+/* Trang bìa kiểu bản tải chuẩn của Studocu */
+body.studocu-native-print .sn-cover {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+  padding: 10.5% 9% 78px !important;
+  background: #fff !important;
+  text-align: center !important;
+  overflow: hidden !important;
+  break-after: page !important;
+  page-break-after: always !important;
+}
+
+body.studocu-native-print .sn-cover-logo svg {
+  width: 258px !important;
+  height: auto !important;
+  display: block !important;
+}
+
+body.studocu-native-print .sn-cover-logo svg * {
+  fill: #000 !important;
+}
+
+body.studocu-native-print .sn-cover-title {
+  margin-top: 7.5% !important;
+  max-width: 88% !important;
+  font: 600 23px/1.4 Arial, Helvetica, sans-serif !important;
+  color: #1f2328 !important;
+}
+
+body.studocu-native-print .sn-cover-sub {
+  margin-top: 15px !important;
+  max-width: 80% !important;
+  font: 400 14px/1.5 Arial, Helvetica, sans-serif !important;
+  color: #9aa0a6 !important;
+}
+
+body.studocu-native-print .sn-cover-qr {
+  margin-top: 22px !important;
+  padding: 4px !important;
+  background: #fff !important;
+}
+
+body.studocu-native-print .sn-cover-qr svg {
+  width: 122px !important;
+  height: 122px !important;
+  display: block !important;
+}
+
+body.studocu-native-print .sn-cover-scan {
+  margin-top: 8px !important;
+  font: 400 10px/1.4 Arial, Helvetica, sans-serif !important;
+  color: #1f2328 !important;
+}
+
+body.studocu-native-print .sn-cover-foot {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 22px !important;
+  font: 400 10px/1.55 Arial, Helvetica, sans-serif !important;
+  color: #5f6368 !important;
+}
+
+body.studocu-native-print .sn-cover-user {
+  margin-bottom: 3px !important;
+}
+
+body.studocu-native-print .sn-wordmark {
+  font: 800 34px/1 Arial, Helvetica, sans-serif !important;
+  color: #000 !important;
+  letter-spacing: -0.5px !important;
+}
+
+/* Khung trang gộp nội dung + footer, ngắt trang trên khung */
+body.studocu-native-print .sn-page-frame {
+  break-after: page !important;
+  page-break-after: always !important;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+body.studocu-native-print .sn-page-frame .page-content.studocu-valid-page {
+  break-after: auto !important;
+  page-break-after: auto !important;
+}
+
+body.studocu-native-print .sn-page-frame.sn-frame-last {
+  break-after: auto !important;
+  page-break-after: auto !important;
+}
+
+/* Khung footer kiểu bản tải chuẩn của Studocu */
+body.studocu-native-print .sn-page-footer {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 56px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  box-sizing: border-box !important;
+  padding: 6px 26px !important;
+  background: #fff !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+body.studocu-native-print .sn-pf-logo svg {
+  height: 21px !important;
+  width: auto !important;
+  display: block !important;
+}
+
+body.studocu-native-print .sn-pf-logo svg * {
+  fill: #000 !important;
+}
+
+body.studocu-native-print .sn-pf-mid {
+  flex: 1 !important;
+  text-align: right !important;
+  padding-right: 2px !important;
+  font-size: 9.5px !important;
+  line-height: 1.4 !important;
+  color: #5f6368 !important;
+}
+
+body.studocu-native-print .sn-pf-note {
+  font-size: 10px !important;
+  color: #1f2328 !important;
+}
+
+body.studocu-native-print .sn-pf-qr {
+  padding: 2px !important;
+  background: #fff !important;
+}
+
+body.studocu-native-print .sn-pf-qr svg {
+  width: 42px !important;
+  height: 42px !important;
+  display: block !important;
+}
