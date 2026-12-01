@@ -148,6 +148,28 @@ body.studocu-native-print .sn-page-frame {
   page-break-after: always !important;
   break-inside: avoid !important;
   page-break-inside: avoid !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+body.studocu-native-print .sn-page-frame::before,
+body.studocu-native-print .sn-page-frame::after {
+  display: none !important;
+  content: none !important;
+}
+
+body.studocu-native-print .page-content.studocu-valid-page {
+  border: 0 !important;
+  outline: 0 !important;
+}
+
+body.studocu-native-print .sn-page-footer,
+body.studocu-native-print .sn-page-footer * {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
 }
 
 body.studocu-native-print .sn-page-frame .page-content.studocu-valid-page {
